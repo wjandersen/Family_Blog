@@ -1,0 +1,57 @@
+{% extends "base.html" %} {% block title %}Blog Posts{% endblock %} {% block
+content %}
+<div class="post-list">
+  {% for post in posts %}
+  <article class="post-summary">
+    <h2>
+      <a href="{{ url_for('view_post', post_id=post.id, page=page) }}"
+        >{{ post.title }}</a
+      >
+    </h2>
+    <div class="post-meta">Posted on {{ post.date }}</div>
+    <div class="post-excerpt">
+      {{ post.body[:200] }}{% if post.body|length > 200 %}...{% endif %}
+    </div>
+    {% if post.media %}
+    <div class="media-preview">
+      {% for m in post.media %}
+      <div class="media-item">
+        {% if m.lower().endswith(('.png','.jpg','.jpeg','.gif')) %}
+        <a href="{{ url_for('view_post', post_id=post.id, page=page) }}">
+          <img src="{{ url_for('uploaded_file', filename=m) }}" alt="{{ m }}" />
+        </a>
+        {% else %}
+        <a href="{{ url_for('view_post', post_id=post.id, page=page) }}">
+          <video>
+            <source
+              src="{{ url_for('uploaded_file', filename=m) }}"
+              type="video/mp4"
+            />
+            Your browser does not support the video tag.
+          </video>
+        </a>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <a
+      href="{{ url_for('view_post', post_id=post.id, page=page) }}"
+      class="read-more"
+      >Read More or View Media</a
+    >
+  </article>
+  {% endfor %}
+</div>
+<div class="pagination">
+  {% if page > 1 %}
+  <a href="{{ url_for('index', page=page-1) }}" class="pagination-link"
+    >Previous</a
+  >
+  {% endif %}
+  <span class="page-info">Page {{ page }} of {{ total_pages }}</span>
+  {% if page < total_pages %}
+  <a href="{{ url_for('index', page=page+1) }}" class="pagination-link">Next</a>
+  {% endif %}
+</div>
+{% endblock %}

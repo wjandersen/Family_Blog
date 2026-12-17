@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}FamilyStuff{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div class="header-content">
+          <h1 class="site-title">
+            <a href="{{ url_for('index') }}">FamilyStuff</a>
+          </h1>
+          <nav class="main-navigation">
+            <ul>
+              <li><a href="{{ url_for('index') }}">Home</a></li>
+              {% if session.get('admin') %}
+              <li><a href="{{ url_for('admin_dashboard') }}">Dashboard</a></li>
+              <li><a href="{{ url_for('add_post') }}">Add Post</a></li>
+              <li><a href="{{ url_for('logout') }}">Logout</a></li>
+              {% else %}
+              <li><a href="{{ url_for('admin_login') }}">Admin</a></li>
+              {% endif %}
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <div class="site-content">
+      <div class="container">
+        <main class="main-content">{% block content %}{% endblock %}</main>
+        <aside class="sidebar">
+          {% block sidebar %}
+          <div class="widget">
+            <h3>Recent Posts</h3>
+            <ul class="recent-posts">
+              {% for post in posts[:5] %}
+              <li>
+                <a href="{{ url_for('view_post', post_id=post.id) }}"
+                  >{{ post.title }}</a
+                >
+              </li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endblock %}
+        </aside>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2025 FamilyStuff. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>

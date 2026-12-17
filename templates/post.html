@@ -1,0 +1,30 @@
+{% extends "base.html" %} {% block title %}{{ post.title }}{% endblock %} {%
+block content %}
+<article class="post-content">
+  <a href="{{ url_for('index', page=page) }}" class="back-button"
+    >&larr; Back to Posts</a
+  >
+  <h1>{{ post.title }}</h1>
+  <div class="post-meta">Posted on {{ post.date }}</div>
+  <div class="post-body">{{ post.body }}</div>
+  {% if post.media %}
+  <div class="media-grid">
+    {% for m in post.media %}
+    <div class="media-item">
+      {% if m.lower().endswith(('.png','.jpg','.jpeg','.gif')) %}
+      <img src="{{ url_for('uploaded_file', filename=m) }}" alt="{{ m }}" />
+      {% else %}
+      <video controls>
+        <source
+          src="{{ url_for('uploaded_file', filename=m) }}"
+          type="video/mp4"
+        />
+        Your browser does not support the video tag.
+      </video>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</article>
+{% endblock %}
